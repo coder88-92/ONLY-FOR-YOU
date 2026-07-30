@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hey Cutie! ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* --- Universal Styles --- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+      transition: background 0.8s ease-in-out;
+    }
+
+    /* --- Main Invitation Card --- */
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+      text-align: center;
+      max-width: 450px;
+      width: 100%;
+      position: relative;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      z-index: 10;
+    }
+
+    .heart-icon {
+      font-size: 50px;
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    h1 {
+      color: #ff3366;
+      font-size: 28px;
+      margin: 15px 0;
+    }
+
+    p {
+      font-size: 16px;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .frank-quote {
+      font-style: italic;
+      font-weight: 600;
+      color: #d63384;
+      background: #ffe6ed;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      align-items: center;
+      min-height: 50px;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-yes {
+      background-color: #ff3366;
+      color: white;
+      box-shadow: 0 4px 15px rgba(255, 51, 102, 0.4);
+    }
+
+    .btn-yes:hover {
+      background-color: #e02855;
+      transform: scale(1.05);
+    }
+
+    .btn-no {
+      background-color: #e0e0e0;
+      color: #666;
+    }
+
+    /* --- Mini Pop-up Window (Modal) --- */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      animation: popIn 0.3s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .typewriter-text {
+      font-family: 'Caveat', cursive;
+      font-size: 26px;
+      color: #ff3366;
+      min-height: 80px;
+      margin: 15px 0;
+      line-height: 1.4;
+    }
+
+    .btn-iloveyou {
+      background: linear-gradient(45deg, #ff3366, #ff6b81);
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 30px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(255, 51, 102, 0.4);
+      margin-top: 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-iloveyou:hover {
+      transform: scale(1.05);
+    }
+
+    /* --- Virtual Date Scene (Attractive Slide + Zoom Transitions) --- */
+    .virtual-date-scene {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #0a0a0c;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .date-image-wrapper {
+      position: absolute;
+      width: 85%;
+      height: 75%;
+      max-width: 750px;
+      max-height: 520px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(60px) scale(0.85); /* Default off-screen state */
+      transition: all 0.7s cubic-bezier(0.25, 1, 0.5, 1); /* Smooth spring transition */
+    }
+
+    .date-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 20px;
+      box-shadow: 0 0 35px rgba(255, 51, 102, 0.3), 0 15px 35px rgba(0, 0, 0, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Active State: Slide Up + Mid Zoom In */
+    .date-image-wrapper.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Exit State: Zoom Out + Slide Up + Fade Out */
+    .date-image-wrapper.exit {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-50px) scale(1.15);
+      filter: blur(8px);
+    }
+
+    .btn-exit {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      padding: 8px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+      z-index: 3000;
+      backdrop-filter: blur(5px);
+    }
+
+    /* Waiting Text Styling */
+    .waiting-text {
+      color: #ff6b81;
+      font-family: 'Caveat', cursive;
+      font-size: 45px;
+      text-align: center;
+      position: absolute;
+      width: 100%;
+      opacity: 0;
+      display: none;
+      letter-spacing: 2px;
+      text-shadow: 0 0 20px rgba(255, 107, 129, 0.6);
+      transition: opacity 1s ease, transform 1s ease;
+      transform: scale(0.9);
+    }
+
+    .waiting-text.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="mainCard">
+    <div class="heart-icon">💖</div>
+    <h1>Listen, Cutie!</h1>
+    
+    <p class="frank-quote">
+      "Suno, zyada bhaav mat khao... tum waise bhi mere hi ho!" 😉
+    </p>
+
+    <p>
+      Sach bataoon toh dimag me bas tum hi chalte rehte ho. Ek coffee date toh banti hai na?
+    </p>
+
+    <div class="buttons">
+      <button class="btn btn-yes" onclick="openModal()">Haan, Bilkul! 😍</button>
+      <button class="btn btn-no" id="no-btn" onclick="moveButton()">Nahi 🙈</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="customModal">
+    <div class="modal-content">
+      <div style="font-size: 45px;">💖✨</div>
+      <div class="typewriter-text" id="typewriter"></div>
+      <button class="btn-iloveyou" onclick="startVirtualDateSequence()">
+        Let's go virtually 🚀
+      </button>
+    </div>
+  </div>
+
+  <div class="virtual-date-scene" id="dateScene">
+    <button class="btn-exit" onclick="exitDateScene()">Exit Date</button>
+    
+    <div class="date-image-wrapper" id="img1">
+      <img src="https://i.ibb.co/v6mjjywJ/9e0b7012dda526658b39b7da85b2f00b.jpg" alt="Date Image 1">
+    </div>
+    <div class="date-image-wrapper" id="img2">
+      <img src="https://i.ibb.co/fdqh1xPN/d184f9a0bb3290291e685d2119d48080-webp.webp" alt="Date Image 2">
+    </div>
+    <div class="date-image-wrapper" id="img3">
+      <img src="https://i.ibb.co/HpgVNLs2/30e4c76e256dbdca12527ad90845a242.jpg" alt="Date Image 3">
+    </div>
+    <div class="date-image-wrapper" id="img4">
+      <img src="https://i.ibb.co/Rp162N35/954f318afc05f77b0aab39c1bdcb04ac-webp.webp" alt="Date Image 4">
+    </div>
+    <div class="date-image-wrapper" id="img5">
+      <img src="https://i.ibb.co/wZv35MFr/ef01fca30c7dc264bddf3c72f2f7f0b1-webp.webp" alt="Date Image 5">
+    </div>
+    <div class="date-image-wrapper" id="img6">
+      <img src="https://i.ibb.co/GvSK57jy/7db730e6a0dd04e3319cd3a9ae61e361.jpg" alt="Date Image 6">
+    </div>
+    
+    <div class="waiting-text" id="waitingText">I AM WAITING... 🕰️❤️</div>
+  </div>
+
+  <script>
+    // 1. Moving "Nahi" Button Logic
+    const noBtn = document.getElementById('no-btn');
+    
+    function moveButton() {
+      noBtn.style.position = 'fixed';
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40);
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    }
+
+    // 2. Typewriter & Pop-up Modal Logic
+    const message = "Aww! Mujhe pata tha tum 'Haan' hi bologe! Ab jaldi se ready ho jao, date fix hai! 😉❤️";
+    let index = 0;
+    const typewriterElement = document.getElementById('typewriter');
+    const modalOverlay = document.getElementById('customModal');
+
+    function openModal() {
+      modalOverlay.style.display = 'flex';
+      typewriterElement.innerHTML = "";
+      index = 0;
+      typeWriter();
+    }
+
+    function typeWriter() {
+      if (index < message.length) {
+        typewriterElement.innerHTML += message.charAt(index);
+        index++;
+        setTimeout(typeWriter, 40);
+      }
+    }
+
+    // 3. Fast & Attractive Virtual Date Image Sequence
+    const mainCard = document.getElementById('mainCard');
+    const dateScene = document.getElementById('dateScene');
+    const waitingText = document.getElementById('waitingText');
+    const imageWrappers = document.querySelectorAll('.date-image-wrapper');
+    const displayTime = 2200; // Fast timing: 2.2 seconds per image
+    let currentImageIndex = 0;
+
+    function startVirtualDateSequence() {
+      modalOverlay.style.display = 'none';
+      mainCard.style.opacity = '0';
+      mainCard.style.transform = 'scale(0.9)';
+      
+      setTimeout(() => {
+        mainCard.style.display = 'none';
+        dateScene.style.display = 'flex';
+        setTimeout(() => {
+            dateScene.style.opacity = '1';
+            displayNextImage();
+        }, 50);
+      }, 500);
+    }
+
+    function displayNextImage() {
+      if (currentImageIndex > 0) {
+        const previousImage = imageWrappers[currentImageIndex - 1];
+        previousImage.classList.remove('active');
+        previousImage.classList.add('exit'); // Applies mid-zoom + slide-up exit
+      }
+
+      if (currentImageIndex < imageWrappers.length) {
+        const activeImage = imageWrappers[currentImageIndex];
+        activeImage.classList.add('active'); // Applies entrance slide + zoom-in
+        currentImageIndex++;
+        setTimeout(displayNextImage, displayTime);
+      } else {
+        setTimeout(startWaitingSequence, 800);
+      }
+    }
+
+    // 4. Waiting Screen & Auto Reload
+    function startWaitingSequence() {
+      imageWrappers.forEach(img => {
+        img.classList.remove('active');
+        img.classList.add('exit');
+      });
+
+      setTimeout(() => {
+        waitingText.style.display = 'block';
+        setTimeout(() => { waitingText.classList.add('show'); }, 100);
+        
+        // Waiting text display for 3 seconds then smooth redirect
+        setTimeout(redirectHome, 3000);
+      }, 500);
+    }
+
+    function redirectHome() {
+      dateScene.style.opacity = '0';
+      setTimeout(() => { window.location.reload(); }, 800);
+    }
+
+    function exitDateScene() {
+      window.location.reload();
+    }
+  </script>
+
+</body>
+</html>
